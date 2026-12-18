@@ -39,7 +39,7 @@ jobs:
       - name: Build spec
         run: |
           echo "Installing bikeshed"
-          pip install bikeshed
+          pip install "bikeshed<9"  # 9.x dropped the Pygments highlighter, so Turtle is no longer highlighted
           echo "Building spec"
           bikeshed spec spec.bs
           mv spec.html index.html
